@@ -380,10 +380,17 @@
           <p class="mt-3 text-sm text-slate-300 sm:text-base" data-i18n="series_subtitle">
             Learn Arabic from zero, explained in Bangla — one episode at a time.
           </p>
+          <!-- Series stats (filled by renderSeries) -->
+          <div id="seriesStats" class="mt-5 flex flex-wrap items-center gap-2.5 text-xs font-semibold"></div>
         </div>
 
         <!-- Slider controls -->
         <div class="flex items-center gap-2">
+          <a id="seriesAllLink" href="https://www.youtube.com/@B2MLearningAcademy/videos" target="_blank" rel="noopener noreferrer"
+            class="mr-1 hidden items-center gap-2 rounded-full bg-red-600 px-4 py-2.5 text-xs font-bold text-white shadow-lg transition hover:bg-red-500 sm:inline-flex">
+            <svg class="h-4 w-4" fill="currentColor" viewBox="0 0 24 24"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31 31 0 0 0 0 12a31 31 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31 31 0 0 0 24 12a31 31 0 0 0-.5-5.8zM9.6 15.6V8.4l6.2 3.6-6.2 3.6z"/></svg>
+            <span data-series-all>Watch all on YouTube</span>
+          </a>
           <button id="seriesPrev" type="button" aria-label="Previous"
             class="flex h-11 w-11 items-center justify-center rounded-full border border-slate-700 bg-navy-800 text-white transition hover:border-tealbrand-400 hover:text-tealbrand-400 disabled:cursor-not-allowed disabled:opacity-30">
             <svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7" /></svg>
@@ -403,6 +410,16 @@
 
       <!-- Dots -->
       <div id="seriesDots" class="mt-4 flex justify-center gap-2"></div>
+
+      <!-- Episode playlist (all lessons at a glance) -->
+      <div class="mt-12 rounded-3xl border border-slate-800 bg-navy-900/60 p-5 sm:p-7">
+        <div class="flex items-center justify-between gap-4">
+          <h3 id="seriesListTitle" class="font-display text-lg font-bold text-white">All Episodes</h3>
+          <a href="https://www.youtube.com/@B2MLearningAcademy/videos" target="_blank" rel="noopener noreferrer"
+             class="text-xs font-bold text-red-400 hover:text-red-300 sm:hidden" data-series-all>Watch all on YouTube ↗</a>
+        </div>
+        <ol id="seriesList" class="mt-5 grid gap-3 sm:grid-cols-2 lg:grid-cols-3"></ol>
+      </div>
     </div>
   </section>
 
@@ -1302,6 +1319,21 @@
             episode: { en: 'Lesson 1 · Greetings & Introduction', bn: 'লেসন ১ · সালাম ও পরিচয়' },
             title: 'আরবিতে সালাম, কুশল ও নিজের পরিচয় | আরবি ভাষা শিক্ষা লেসন ১ | Arabic for Beginners in Bangla',
           },
+          {
+            id: 'IN5MmdpODV0',
+            episode: { en: 'Lesson 2 · Pronouns (Ana, Anta, Anti, Hadha)', bn: 'লেসন ২ · আনা, আনতা, আনতি, হাজা' },
+            title: 'আরবি শিখুন সহজে | আনা, আনতা, আনতি, হাজা | Arabic for Bangla Speakers – Lesson 2',
+          },
+          {
+            id: '8Kya3Sq8Htg',
+            episode: { en: 'Lesson 3 · Thank You, Please, Yes & No', bn: 'লেসন ৩ · ধন্যবাদ, দয়া করে, হ্যাঁ-না' },
+            title: 'আরবিতে ধন্যবাদ, দয়া করে, হ্যাঁ-না কিভাবে বলবেন? | Arabic Lesson 3 | B2M',
+          },
+          {
+            id: '6GRDnc9Jxh0',
+            episode: { en: 'Lesson 4 · Numbers 1 to 10', bn: 'লেসন ৪ · ১ থেকে ১০ গণনা' },
+            title: 'আরবিতে ১ থেকে ১০ গণনা শিখুন মাত্র ২ মিনিটে! | আরবি ভাষা শিক্ষা লেসন ০৪ | B2M Learning Academy',
+          },
         ],
         en: {
           category: 'Language Track',
@@ -1647,6 +1679,43 @@
         </article>`);
 
       seriesTrack.innerHTML = cards.join('');
+
+      // Stats chips
+      const toBn = (n) => String(n).replace(/\d/g, d => '০১২৩৪৫৬৭৮৯'[d]);
+      const lessons = videos.length - 1; // first video is the introduction
+      document.getElementById('seriesStats').innerHTML = [
+        `🎬 ${bn ? `${toBn(videos.length)}টি ভিডিও` : `${videos.length} Videos`}`,
+        `📘 ${bn ? `ভূমিকা + ${toBn(lessons)}টি লেসন` : `Intro + ${lessons} Lessons`}`,
+        `🇧🇩 ${bn ? 'বাংলায় ব্যাখ্যা' : 'Explained in Bangla'}`,
+        `💯 ${bn ? 'সম্পূর্ণ ফ্রি' : '100% Free'}`,
+      ].map(t => `<span class="rounded-full border border-slate-700 bg-navy-900/80 px-3 py-1.5 text-slate-200">${t}</span>`).join('');
+
+      document.querySelectorAll('[data-series-all]').forEach(el => {
+        el.textContent = bn ? 'সব ভিডিও YouTube-এ দেখুন ↗' : 'Watch all on YouTube ↗';
+      });
+      document.getElementById('seriesListTitle').textContent = bn ? 'সব পর্ব এক নজরে' : 'All Episodes';
+
+      // Episode playlist
+      document.getElementById('seriesList').innerHTML = videos.map((v, i) => `
+        <li>
+          <button type="button" data-goto="${i}"
+            class="group flex w-full items-center gap-3 rounded-2xl border border-slate-800 bg-navy-950/60 p-2.5 text-left transition hover:border-tealbrand-500/60 hover:bg-navy-800/60">
+            <span class="relative aspect-video w-28 shrink-0 overflow-hidden rounded-xl bg-navy-950">
+              <img src="https://i.ytimg.com/vi/${v.id}/mqdefault.jpg" alt="" loading="lazy" class="h-full w-full object-cover transition duration-300 group-hover:scale-105" />
+              <span class="absolute inset-0 flex items-center justify-center bg-navy-950/30 opacity-0 transition group-hover:opacity-100">
+                <svg class="h-7 w-7 text-white" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5v14l11-7z" /></svg>
+              </span>
+            </span>
+            <span class="min-w-0 flex-1">
+              <span class="flex items-center gap-2">
+                <span class="text-[11px] font-extrabold text-gold-400">${bn ? 'পর্ব' : 'EP'} ${String(i).padStart(2, '0')}</span>
+                ${i === videos.length - 1 ? `<span class="rounded bg-red-600 px-1.5 py-px text-[9px] font-extrabold uppercase tracking-wider text-white">${bn ? 'নতুন' : 'New'}</span>` : ''}
+              </span>
+              <span class="mt-0.5 block truncate text-sm font-semibold text-white">${v.episode[currentLang]}</span>
+            </span>
+          </button>
+        </li>`).join('');
+
       seriesDots.innerHTML = cards.map((_, i) =>
         `<button type="button" aria-label="Slide ${i + 1}" data-dot="${i}" class="h-2 w-2 rounded-full bg-slate-600 transition-all"></button>`
       ).join('');
@@ -1690,6 +1759,18 @@
         iframe.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share';
         iframe.allowFullscreen = true;
         btn.replaceWith(iframe);
+      });
+      // Playlist item → scroll the slider to that episode and start playing it
+      document.getElementById('seriesList').addEventListener('click', (e) => {
+        const item = e.target.closest('[data-goto]');
+        if (!item) return;
+        const i = Number(item.dataset.goto);
+        const card = seriesTrack.querySelectorAll('.series-card')[i];
+        if (!card) return;
+        seriesTrack.scrollTo({ left: i * seriesStep() });
+        document.getElementById('arabic-series').scrollIntoView({ behavior: 'smooth', block: 'start' });
+        const play = card.querySelector('[data-play]');
+        if (play) play.click();
       });
       renderSeries();
     }
