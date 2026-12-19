@@ -102,7 +102,7 @@
       <nav class="hidden items-center gap-7 text-[15px] font-semibold text-ink-900 lg:flex">
         <a href="#top" class="nav-link is-active" data-nav="top" data-i18n="nav_home">হোম</a>
         <a href="#courses" class="nav-link" data-nav="courses" data-i18n="nav_courses">কোর্স সমূহ</a>
-        <a href="#arabic-series" class="nav-link" data-nav="arabic-series" data-i18n="nav_series">ভিডিও ক্লাস</a>
+        <a href="#video-classes" class="nav-link" data-nav="video-classes" data-i18n="nav_series">ভিডিও ক্লাস</a>
         <a href="#promo" class="nav-link" data-nav="promo" data-i18n="nav_promo">প্রোমো ভিডিও</a>
         <a href="#faq" class="nav-link" data-nav="faq" data-i18n="nav_faq">প্রশ্নোত্তর</a>
         <a href="#contact" class="nav-link" data-nav="contact" data-i18n="nav_support">সাপোর্ট</a>
@@ -159,7 +159,7 @@
       <div class="flex flex-col space-y-3 text-sm font-semibold text-ink-900">
         <a href="#top" class="hover:text-brand-600" data-i18n="nav_home">হোম</a>
         <a href="#courses" class="hover:text-brand-600" data-i18n="nav_courses">কোর্স সমূহ</a>
-        <a href="#arabic-series" class="hover:text-brand-600" data-i18n="nav_series">ভিডিও ক্লাস</a>
+        <a href="#video-classes" class="hover:text-brand-600" data-i18n="nav_series">ভিডিও ক্লাস</a>
         <a href="#promo" class="hover:text-brand-600" data-i18n="nav_promo">প্রোমো ভিডিও</a>
         <a href="#faq" class="hover:text-brand-600" data-i18n="nav_faq">প্রশ্নোত্তর</a>
         <a href="#contact" class="hover:text-brand-600" data-i18n="nav_support">সাপোর্ট</a>
@@ -239,7 +239,7 @@
               </div>
               <div class="relative lg:col-span-6">
                 <div class="absolute left-1/2 top-1/2 h-[115%] w-[90%] -translate-x-1/2 -translate-y-1/2 rounded-full bg-mint-200/60"></div>
-                <a href="#arabic-series" class="group relative mx-auto block max-w-xl -rotate-[1.5deg] overflow-hidden rounded-3xl border-[6px] border-white shadow-card">
+                <a href="#video-classes" class="group relative mx-auto block max-w-xl -rotate-[1.5deg] overflow-hidden rounded-3xl border-[6px] border-white shadow-card">
                   <img src="video-make/Arabic%20Lession%202/B2M_Arabic_Lesson2_YouTube_Thumbnail_1280x720.jpg" alt="B2M Arabic Language Series" class="aspect-video w-full object-cover transition duration-300 group-hover:scale-105" />
                   <span class="absolute left-1/2 top-1/2 flex h-14 w-20 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-2xl bg-red-600 text-white shadow-lg transition group-hover:scale-110">
                     <svg class="ml-1 h-8 w-8" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
@@ -335,7 +335,7 @@
       <!-- Row 1: Language Courses -->
       <div class="mt-5 flex items-center justify-between gap-4">
         <h2 class="font-display text-2xl font-bold text-ink-900" data-i18n="row_lang">ভাষা কোর্স</h2>
-        <a href="#arabic-series" class="inline-flex items-center gap-1.5 rounded-md border border-brand-600 px-3 py-1.5 text-xs font-semibold text-brand-700 transition hover:bg-brand-600 hover:text-white" data-i18n="row_all_videos">সকল ভিডিও →</a>
+        <a href="#video-classes" class="inline-flex items-center gap-1.5 rounded-md border border-brand-600 px-3 py-1.5 text-xs font-semibold text-brand-700 transition hover:bg-brand-600 hover:text-white" data-i18n="row_all_videos">সকল ভিডিও →</a>
       </div>
 
       <div class="course-row no-scrollbar mt-5 flex snap-x gap-5 overflow-x-auto pb-3 lg:grid lg:grid-cols-4 lg:overflow-visible">
@@ -346,7 +346,7 @@
             <span class="pointer-events-none absolute -right-6 -top-6 font-display text-[7rem] font-extrabold leading-none text-white/[0.06]">日</span>
             <span class="self-start -rotate-2 rounded-md bg-lime-300 px-2.5 py-1 font-display text-xl font-extrabold italic text-[#0B3B3E]">日本語</span>
             <span class="mt-2 font-display text-lg font-bold italic text-white">Japanese Course</span>
-            <span class="mt-3 self-start rounded-full bg-white/10 px-2.5 py-0.5 text-[11px] font-semibold text-lime-200">Zero → JLPT Ready</span>
+            <span class="mt-3 self-start rounded-full bg-red-600 px-2.5 py-0.5 text-[11px] font-semibold text-white">▶ 4 Videos</span>
           </div>
           <div class="p-4">
             <div class="flex items-center justify-between gap-2">
@@ -505,61 +505,39 @@
     </div>
   </section>
 
-  <!-- Arabic Language Series (video slider) -->
-  <section id="arabic-series" class="scroll-mt-20 bg-white py-16">
+  <!-- Course-Based Video Classes (Japanese, Arabic & All Channel Courses) -->
+  <section id="video-classes" class="scroll-mt-20 bg-white py-16">
     <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-      <div class="flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between">
+      <div class="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
         <div class="max-w-2xl">
           <span class="inline-flex items-center gap-2 rounded-full border border-brand-500/40 bg-mint-50 px-3.5 py-1 text-xs font-bold text-brand-700">
-            <span class="text-sm">ع</span>
-            <span data-i18n="series_kicker">ফ্রি ভিডিও সিরিজ</span>
+            <span class="flex h-4 w-4 items-center justify-center rounded-full bg-red-600 text-[9px] text-white">▶</span>
+            <span data-i18n="series_kicker">ফ্রি ভিডিও ক্লাস</span>
           </span>
           <h2 class="mt-3 font-display text-3xl font-extrabold text-ink-900 sm:text-4xl" data-i18n="series_title">
-            আরবি ভাষা সিরিজ
+            কোর্স ভিত্তিক ভিডিও ক্লাস
           </h2>
           <p class="mt-2 text-sm text-ink-500 sm:text-base" data-i18n="series_subtitle">
-            বাংলায় ব্যাখ্যাসহ একদম শূন্য থেকে আরবি শিখুন — পর্বে পর্বে।
+            B2M Learning Academy YouTube চ্যানেলের সকল কোর্সের ভিডিও — কোর্স অনুযায়ী সাজানো।
           </p>
-          <!-- Series stats (filled by renderSeries) -->
+          <!-- Overall channel course video stats (filled by renderVideoClasses) -->
           <div id="seriesStats" class="mt-5 flex flex-wrap items-center gap-2.5 text-xs font-semibold"></div>
         </div>
 
-        <!-- Slider controls -->
-        <div class="flex items-center gap-2">
+        <div class="flex flex-wrap items-center gap-3">
           <a id="seriesAllLink" href="https://www.youtube.com/@B2MLearningAcademy/videos" target="_blank" rel="noopener noreferrer"
-            class="mr-1 hidden items-center gap-2 rounded-lg bg-red-600 px-4 py-2.5 text-xs font-bold text-white shadow-soft transition hover:bg-red-500 sm:inline-flex">
+            class="inline-flex items-center gap-2 rounded-lg bg-red-600 px-4 py-2.5 text-xs font-bold text-white shadow-soft transition hover:bg-red-500 sm:text-sm">
             <svg class="h-4 w-4" fill="currentColor" viewBox="0 0 24 24"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31 31 0 0 0 0 12a31 31 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31 31 0 0 0 24 12a31 31 0 0 0-.5-5.8zM9.6 15.6V8.4l6.2 3.6-6.2 3.6z"/></svg>
-            <span data-series-all>Watch all on YouTube</span>
+            <span data-series-all>সব ভিডিও YouTube-এ দেখুন ↗</span>
           </a>
-          <button id="seriesPrev" type="button" aria-label="Previous"
-            class="flex h-11 w-11 items-center justify-center rounded-full bg-white text-ink-900 shadow-card ring-1 ring-slate-200 transition hover:bg-mint-50 hover:text-brand-700 disabled:cursor-not-allowed disabled:opacity-40">
-            <svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7" /></svg>
-          </button>
-          <button id="seriesNext" type="button" aria-label="Next"
-            class="flex h-11 w-11 items-center justify-center rounded-full bg-white text-ink-900 shadow-card ring-1 ring-slate-200 transition hover:bg-mint-50 hover:text-brand-700 disabled:cursor-not-allowed disabled:opacity-40">
-            <svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" /></svg>
-          </button>
         </div>
       </div>
 
-      <!-- Slider track (cards are rendered from courseCatalog.arabic.videos) -->
-      <div
-        id="seriesTrack"
-        class="series-track mt-8 flex snap-x snap-mandatory gap-5 overflow-x-auto scroll-smooth px-1 pb-4 pt-1"
-      ></div>
+      <!-- Course Filter Tabs -->
+      <div id="courseVideoTabs" class="mt-8 flex flex-wrap items-center gap-2.5 border-b border-slate-200 pb-4"></div>
 
-      <!-- Dots -->
-      <div id="seriesDots" class="mt-3 flex justify-center gap-2"></div>
-
-      <!-- Episode playlist (all lessons at a glance) -->
-      <div class="mt-10 rounded-3xl border border-mint-200 bg-mint-50 p-5 sm:p-7">
-        <div class="flex items-center justify-between gap-4">
-          <h3 id="seriesListTitle" class="font-display text-lg font-bold text-ink-900">All Episodes</h3>
-          <a href="https://www.youtube.com/@B2MLearningAcademy/videos" target="_blank" rel="noopener noreferrer"
-             class="text-xs font-bold text-red-600 hover:text-red-500 sm:hidden" data-series-all>Watch all on YouTube ↗</a>
-        </div>
-        <ol id="seriesList" class="mt-5 grid gap-3 sm:grid-cols-2 lg:grid-cols-3"></ol>
-      </div>
+      <!-- Course-Based Video Blocks (rendered dynamically from courseCatalog) -->
+      <div id="courseVideoSections" class="mt-8 space-y-12"></div>
     </div>
   </section>
 
@@ -626,13 +604,24 @@
             </div>
           </div>
 
-          <a
-            href="#contact"
-            class="inline-flex shrink-0 items-center gap-2 rounded-lg bg-brand-500 px-5 py-2.5 text-xs font-bold text-white shadow-soft transition hover:bg-brand-600 sm:text-sm"
-            data-i18n="promo_cta_btn"
-          >
-            ইনবক্স করুন অথবা কল করুন →
-          </a>
+          <div class="flex flex-wrap items-center gap-3">
+            <a
+              href="https://youtu.be/0YPVZg4Divc"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="inline-flex shrink-0 items-center gap-2 rounded-lg bg-red-600 px-4 py-2.5 text-xs font-bold text-white shadow-soft transition hover:bg-red-500 sm:text-sm"
+              data-i18n="promo_yt_btn"
+            >
+              YouTube-এ দেখুন ↗
+            </a>
+            <a
+              href="#contact"
+              class="inline-flex shrink-0 items-center gap-2 rounded-lg bg-brand-500 px-5 py-2.5 text-xs font-bold text-white shadow-soft transition hover:bg-brand-600 sm:text-sm"
+              data-i18n="promo_cta_btn"
+            >
+              ইনবক্স করুন অথবা কল করুন →
+            </a>
+          </div>
         </div>
       </div>
     </div>
@@ -1089,9 +1078,10 @@
         promo_bar_title: 'B2M Courses — Languages • Digital & Career Skills',
         promo_bar_desc: 'Step-by-step practical training for study abroad, tech literacy, and global careers.',
         promo_cta_btn: 'Inbox or Call Us →',
-        series_kicker: 'Free Video Series',
-        series_title: 'Arabic Language Series',
-        series_subtitle: 'Learn Arabic from zero, explained in Bangla — one episode at a time.',
+        promo_yt_btn: 'Watch on YouTube ↗',
+        series_kicker: 'Free Video Classes',
+        series_title: 'Course-Based Video Classes',
+        series_subtitle: 'All course videos from our YouTube channel — organized course by course, step by step.',
         courses_kicker: 'Languages & Practical Skills',
         courses_title: 'What You Will Learn at B2M',
         courses_subtitle: 'Click on any Language or Skill card below to explore the detailed syllabus, topics, and learning roadmap.',
@@ -1210,9 +1200,10 @@
         promo_bar_title: 'B2M কোর্স প্রোমো — ভাষা ও কর্মদক্ষতা প্রশিক্ষণ',
         promo_bar_desc: 'বিদেশে পড়াশোনা, অফিস/টেক দক্ষতা ও ক্যারিয়ারের জন্য একদম শুরু থেকে প্রশিক্ষণ',
         promo_cta_btn: 'ইনবক্স করুন অথবা কল করুন →',
-        series_kicker: 'ফ্রি ভিডিও সিরিজ',
-        series_title: 'আরবি ভাষা সিরিজ',
-        series_subtitle: 'বাংলায় ব্যাখ্যাসহ একদম শূন্য থেকে আরবি শিখুন — পর্বে পর্বে।',
+        promo_yt_btn: 'YouTube-এ দেখুন ↗',
+        series_kicker: 'ফ্রি ভিডিও ক্লাস',
+        series_title: 'কোর্স ভিত্তিক ভিডিও ক্লাস',
+        series_subtitle: 'B2M Learning Academy YouTube চ্যানেলের সকল কোর্সের ভিডিও — কোর্স অনুযায়ী সাজানো।',
         courses_kicker: 'ভাষা ও কর্মদক্ষতা ট্র্যাক',
         courses_title: 'B2M-এ যা যা শিখতে পারবেন',
         courses_subtitle: 'বিস্তারিত টপিক ও সিলেবাস দেখতে নিচের যেকোনো ভাষা বা স্কিল কার্ডের ওপর ক্লিক করুন।',
@@ -1272,6 +1263,38 @@
       japanese: {
         icon: '日本語',
         level: 'Zero → JLPT N5 / N4',
+        playlistId: 'PLbjN1BKVMGNs',
+        seriesTitle: { en: 'Japanese Language Series', bn: 'জাপানি ভাষা সিরিজ' },
+        seriesSubtitle: {
+          en: 'Learn Japanese from zero in simple Bangla — greetings, pronouns, and daily sentences.',
+          bn: 'সহজ বাংলায় শূন্য থেকে জাপানি শিখুন — সম্ভাষণ, সর্বনাম ও দৈনন্দিন দরকারি বাক্য।',
+        },
+        videos: [
+          {
+            id: 'IlABYROSwLk',
+            duration: '1:05',
+            episode: { en: 'Episode 0 · Introduction', bn: 'পর্ব ০ · ভূমিকা' },
+            title: 'জাপানি ভাষা শিখুন সহজ বাংলায় | একদম নতুনদের জন্য | Japanese for Beginners in Bangla',
+          },
+          {
+            id: '0O_xA9Qz7vA',
+            duration: '2:14',
+            episode: { en: 'Lesson 1 · Greetings & Introduction', bn: 'লেসন ১ · সম্ভাষণ, কুশল ও পরিচয়' },
+            title: 'জাপানি ভাষা শিখুন বাংলায় | লেসন ১ – সম্ভাষণ, কুশল ও নিজের পরিচয় | Japanese for Beginners in Bangla',
+          },
+          {
+            id: 'n21wNPS69Yk',
+            duration: '2:27',
+            episode: { en: 'Lesson 2 · Pronouns (I, You, This, That)', bn: 'লেসন ২ · আমি, তুমি, এটা, ওটা' },
+            title: 'জাপানি ভাষা শিক্ষা লেসন ২ | আমি, তুমি, এটা, ওটা জাপানিতে | B2M Learning Academy',
+          },
+          {
+            id: '6X-JNWAoJYo',
+            duration: '2:23',
+            episode: { en: 'Lesson 3 · 8 Useful Daily Sentences', bn: 'লেসন ০৩ · দৈনন্দিন ৮টি দরকারি বাক্য' },
+            title: 'জাপানি ভাষা শিখুন বাংলায় | লেসন ০৩ | দৈনন্দিন ৮টি দরকারি বাক্য',
+          },
+        ],
         en: {
           category: 'Language Track',
           title: 'Japanese Course (জাপানি ভাষা)',
@@ -1336,29 +1359,40 @@
       arabic: {
         icon: 'العربية',
         level: 'Zero → Practical Spoken',
+        playlistId: 'PLS1L0LhdnvgQ',
+        seriesTitle: { en: 'Arabic Language Series', bn: 'আরবি ভাষা সিরিজ' },
+        seriesSubtitle: {
+          en: 'Learn Arabic from zero, explained in Bangla — greetings, pronouns, and counting.',
+          bn: 'বাংলায় ব্যাখ্যাসহ একদম শূন্য থেকে আরবি শিখুন — পর্বে পর্বে।',
+        },
         videos: [
           {
             id: '6Kn2j--MTc4',
+            duration: '1:00',
             episode: { en: 'Episode 0 · Introduction', bn: 'পর্ব ০ · ভূমিকা' },
-            title: 'বাংলা জানলেই আরবি সহজ! 🔥 শূন্য থেকে আরবি ভাষা শিক্ষা | ভূমিকা পর্ব',
+            title: 'বাংলা জানলেই আরবি সহজ! 🔥 শূন্য থেকে আরবি ভাষা শিক্ষা | ভূমিকা পর্ব | B2M Learning Academy',
           },
           {
             id: 'NIVqIPy3OkY',
+            duration: '2:19',
             episode: { en: 'Lesson 1 · Greetings & Introduction', bn: 'লেসন ১ · সালাম ও পরিচয়' },
             title: 'আরবিতে সালাম, কুশল ও নিজের পরিচয় | আরবি ভাষা শিক্ষা লেসন ১ | Arabic for Beginners in Bangla',
           },
           {
             id: 'IN5MmdpODV0',
+            duration: '2:17',
             episode: { en: 'Lesson 2 · Pronouns (Ana, Anta, Anti, Hadha)', bn: 'লেসন ২ · আনা, আনতা, আনতি, হাজা' },
             title: 'আরবি শিখুন সহজে | আনা, আনতা, আনতি, হাজা | Arabic for Bangla Speakers – Lesson 2',
           },
           {
             id: '8Kya3Sq8Htg',
+            duration: '2:29',
             episode: { en: 'Lesson 3 · Thank You, Please, Yes & No', bn: 'লেসন ৩ · ধন্যবাদ, দয়া করে, হ্যাঁ-না' },
             title: 'আরবিতে ধন্যবাদ, দয়া করে, হ্যাঁ-না কিভাবে বলবেন? | Arabic Lesson 3 | B2M',
           },
           {
             id: '6GRDnc9Jxh0',
+            duration: '2:15',
             episode: { en: 'Lesson 4 · Numbers 1 to 10', bn: 'লেসন ৪ · ১ থেকে ১০ গণনা' },
             title: 'আরবিতে ১ থেকে ১০ গণনা শিখুন মাত্র ২ মিনিটে! | আরবি ভাষা শিক্ষা লেসন ০৪ | B2M Learning Academy',
           },
@@ -1608,6 +1642,7 @@
                   <svg class="ml-0.5 h-4 w-4" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5v14l11-7z" /></svg>
                 </span>
               </span>
+              ${v.duration ? `<span class="absolute bottom-1 right-1 rounded bg-black/80 px-1 py-px text-[10px] font-bold text-white">${v.duration}</span>` : ''}
             </span>
             <span class="min-w-0 flex-1">
               <span class="block text-[11px] font-bold uppercase tracking-wider text-brand-600">${v.episode[currentLang]}</span>
@@ -1659,149 +1694,288 @@
     // Bangla first (matches the page markup); remembers the visitor's choice
     let currentLang = localStorage.getItem('b2m_lang') === 'en' ? 'en' : 'bn';
     const langToggle = document.getElementById('langToggle');
-    // ---------- Arabic Language Series slider ----------
-    const seriesTrack = document.getElementById('seriesTrack');
-    const seriesPrev = document.getElementById('seriesPrev');
-    const seriesNext = document.getElementById('seriesNext');
-    const seriesDots = document.getElementById('seriesDots');
+    // ---------- Course-Based Video Classes (all channel courses) ----------
+    const courseVideoTabs = document.getElementById('courseVideoTabs');
+    const courseVideoSections = document.getElementById('courseVideoSections');
+    const videoCourseKeys = Object.keys(courseCatalog).filter(
+      (k) => Array.isArray(courseCatalog[k].videos) && courseCatalog[k].videos.length > 0
+    );
+    let activeVideoTab = 'all';
 
-    function renderSeries() {
-      if (!seriesTrack) return;
-      const videos = (courseCatalog.arabic && courseCatalog.arabic.videos) || [];
-      const bn = currentLang === 'bn';
-      const cardCls = 'series-card w-[85%] shrink-0 snap-start sm:w-[calc(50%-0.625rem)] lg:w-[calc(33.333%-0.834rem)]';
+    const toBnDigits = (n) => String(n).replace(/\d/g, (d) => '০১২৩৪৫৬৭৮৯'[d]);
+    const fmtCount = (n, bn) => (bn ? toBnDigits(n) : String(n));
 
-      const cards = videos.map((v, i) => `
-        <article class="${cardCls}">
-          <div class="flex h-full flex-col overflow-hidden rounded-2xl bg-white shadow-soft ring-1 ring-slate-200 transition hover:-translate-y-1 hover:shadow-card">
-            <div class="relative aspect-video bg-black" data-player>
-              <button type="button" class="group absolute inset-0 h-full w-full" data-play="${v.id}" aria-label="${bn ? 'ভিডিও চালান' : 'Play video'}">
-                <img src="https://i.ytimg.com/vi/${v.id}/hqdefault.jpg" alt="" loading="lazy" class="h-full w-full object-cover transition duration-300 group-hover:scale-105" />
-                <span class="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent"></span>
-                <span class="absolute left-1/2 top-1/2 flex h-12 w-16 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-xl bg-red-600 text-white shadow-lg transition-transform group-hover:scale-110">
-                  <svg class="ml-0.5 h-7 w-7" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5v14l11-7z" /></svg>
-                </span>
-                <span class="absolute left-3 top-3 rounded-md bg-brand-500 px-2 py-0.5 text-[11px] font-extrabold text-white">${bn ? 'পর্ব' : 'EP'} ${String(i).padStart(2, '0')}</span>
-              </button>
-            </div>
-            <div class="flex flex-1 flex-col p-4">
-              <p class="text-[11px] font-bold uppercase tracking-wider text-brand-600">${v.episode[currentLang]}</p>
-              <h3 class="mt-1.5 flex-1 font-bangla text-base font-semibold leading-snug text-ink-900">${v.title}</h3>
-              <a href="https://youtu.be/${v.id}" target="_blank" rel="noopener noreferrer"
-                 class="mt-4 inline-flex items-center gap-1.5 self-start text-xs font-bold text-red-600 hover:text-red-500">
-                ${bn ? 'YouTube-এ দেখুন' : 'Watch on YouTube'} ↗
-              </a>
-            </div>
-          </div>
-        </article>`);
-
-      // "Coming soon" card at the end of the series
-      cards.push(`
-        <article class="${cardCls}">
-          <a href="https://www.youtube.com/@B2MLearningAcademy?sub_confirmation=1" target="_blank" rel="noopener noreferrer"
-             class="flex h-full min-h-[18rem] flex-col items-center justify-center rounded-2xl border-2 border-dashed border-brand-500/40 bg-mint-50 p-6 text-center transition hover:border-brand-500">
-            <span class="flex h-14 w-14 items-center justify-center rounded-full bg-white text-2xl shadow-soft">🔔</span>
-            <p class="mt-4 font-display text-lg font-bold text-ink-900">${bn ? 'পরের পর্ব আসছে শীঘ্রই' : 'Next episode coming soon'}</p>
-            <p class="mt-1.5 text-sm text-ink-500">${bn ? 'সাবস্ক্রাইব করুন, যাতে কোনো পর্ব মিস না হয়।' : 'Subscribe so you never miss an episode.'}</p>
-            <span class="mt-5 inline-flex items-center gap-2 rounded-xl bg-red-600 px-4 py-2 text-xs font-bold text-white">${bn ? 'সাবস্ক্রাইব করুন' : 'Subscribe'}</span>
-          </a>
-        </article>`);
-
-      seriesTrack.innerHTML = cards.join('');
-
-      // Stats chips
-      const toBn = (n) => String(n).replace(/\d/g, d => '০১২৩৪৫৬৭৮৯'[d]);
-      const lessons = videos.length - 1; // first video is the introduction
-      document.getElementById('seriesStats').innerHTML = [
-        `🎬 ${bn ? `${toBn(videos.length)}টি ভিডিও` : `${videos.length} Videos`}`,
-        `📘 ${bn ? `ভূমিকা + ${toBn(lessons)}টি লেসন` : `Intro + ${lessons} Lessons`}`,
-        `🇧🇩 ${bn ? 'বাংলায় ব্যাখ্যা' : 'Explained in Bangla'}`,
-        `💯 ${bn ? 'সম্পূর্ণ ফ্রি' : '100% Free'}`,
-      ].map(t => `<span class="rounded-full bg-mint-100 px-3 py-1.5 text-brand-800">${t}</span>`).join('');
-
-      document.querySelectorAll('[data-series-all]').forEach(el => {
-        el.textContent = bn ? 'সব ভিডিও YouTube-এ দেখুন ↗' : 'Watch all on YouTube ↗';
-      });
-      document.getElementById('seriesListTitle').textContent = bn ? 'সব পর্ব এক নজরে' : 'All Episodes';
-
-      // Episode playlist
-      document.getElementById('seriesList').innerHTML = videos.map((v, i) => `
-        <li>
-          <button type="button" data-goto="${i}"
-            class="group flex w-full items-center gap-3 rounded-2xl bg-white p-2.5 text-left shadow-soft ring-1 ring-slate-200 transition hover:ring-brand-500">
-            <span class="relative aspect-video w-28 shrink-0 overflow-hidden rounded-xl bg-black">
-              <img src="https://i.ytimg.com/vi/${v.id}/mqdefault.jpg" alt="" loading="lazy" class="h-full w-full object-cover transition duration-300 group-hover:scale-105" />
-              <span class="absolute inset-0 flex items-center justify-center bg-black/30 opacity-0 transition group-hover:opacity-100">
-                <svg class="h-7 w-7 text-white" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5v14l11-7z" /></svg>
-              </span>
-            </span>
-            <span class="min-w-0 flex-1">
-              <span class="flex items-center gap-2">
-                <span class="text-[11px] font-extrabold text-brand-600">${bn ? 'পর্ব' : 'EP'} ${String(i).padStart(2, '0')}</span>
-                ${i === videos.length - 1 ? `<span class="rounded bg-red-600 px-1.5 py-px text-[9px] font-extrabold uppercase tracking-wider text-white">${bn ? 'নতুন' : 'New'}</span>` : ''}
-              </span>
-              <span class="mt-0.5 block truncate text-sm font-semibold text-ink-900">${v.episode[currentLang]}</span>
-            </span>
-          </button>
-        </li>`).join('');
-
-      seriesDots.innerHTML = cards.map((_, i) =>
-        `<button type="button" aria-label="Slide ${i + 1}" data-dot="${i}" class="h-2 w-2 rounded-full bg-slate-300 transition-all"></button>`
-      ).join('');
-      updateSeriesUI();
+    function trackStep(track) {
+      const card = track.querySelector('.series-card');
+      return card ? card.getBoundingClientRect().width + 20 : track.clientWidth;
     }
 
-    function seriesStep() {
-      const card = seriesTrack.querySelector('.series-card');
-      return card ? card.getBoundingClientRect().width + 20 : seriesTrack.clientWidth;
-    }
+    function updateCourseTrackUI(key) {
+      const track = courseVideoSections.querySelector(`[data-track="${key}"]`);
+      const prev = courseVideoSections.querySelector(`[data-track-prev="${key}"]`);
+      const next = courseVideoSections.querySelector(`[data-track-next="${key}"]`);
+      const dotsWrap = courseVideoSections.querySelector(`[data-dots="${key}"]`);
+      if (!track || !prev || !next || !dotsWrap) return;
 
-    function updateSeriesUI() {
-      const max = seriesTrack.scrollWidth - seriesTrack.clientWidth;
-      seriesPrev.disabled = seriesTrack.scrollLeft <= 4;
-      seriesNext.disabled = seriesTrack.scrollLeft >= max - 4;
-      const active = Math.round(seriesTrack.scrollLeft / seriesStep());
-      seriesDots.querySelectorAll('[data-dot]').forEach((d, i) => {
+      const max = track.scrollWidth - track.clientWidth;
+      prev.disabled = track.scrollLeft <= 4;
+      next.disabled = track.scrollLeft >= max - 4;
+      const active = Math.round(track.scrollLeft / trackStep(track));
+      dotsWrap.querySelectorAll('[data-dot]').forEach((d, i) => {
         d.className = i === active
           ? 'h-2 w-6 rounded-full bg-brand-500 transition-all'
           : 'h-2 w-2 rounded-full bg-slate-300 transition-all hover:bg-slate-400';
       });
     }
 
-    if (seriesTrack) {
-      seriesPrev.addEventListener('click', () => seriesTrack.scrollBy({ left: -seriesStep() }));
-      seriesNext.addEventListener('click', () => seriesTrack.scrollBy({ left: seriesStep() }));
-      seriesTrack.addEventListener('scroll', () => requestAnimationFrame(updateSeriesUI), { passive: true });
-      window.addEventListener('resize', updateSeriesUI);
-      seriesDots.addEventListener('click', (e) => {
-        const dot = e.target.closest('[data-dot]');
-        if (dot) seriesTrack.scrollTo({ left: Number(dot.dataset.dot) * seriesStep() });
+    function renderVideoClasses() {
+      if (!courseVideoSections || !courseVideoTabs) return;
+      const bn = currentLang === 'bn';
+      const totalVideos = videoCourseKeys.reduce((sum, k) => sum + courseCatalog[k].videos.length, 0);
+
+      // Overall stats chips
+      document.getElementById('seriesStats').innerHTML = [
+        `🎬 ${bn ? `${toBnDigits(totalVideos)}টি কোর্স ভিডিও` : `${totalVideos} Course Videos`}`,
+        `📚 ${bn ? `${toBnDigits(videoCourseKeys.length)}টি কোর্স সিরিজ` : `${videoCourseKeys.length} Course Series`}`,
+        `🇧🇩 ${bn ? 'বাংলায় ব্যাখ্যা' : 'Explained in Bangla'}`,
+        `💯 ${bn ? 'সম্পূর্ণ ফ্রি' : '100% Free'}`,
+      ].map((t) => `<span class="rounded-full bg-mint-100 px-3 py-1.5 text-brand-800">${t}</span>`).join('');
+
+      document.querySelectorAll('[data-series-all]').forEach((el) => {
+        el.textContent = bn ? 'সব ভিডিও YouTube-এ দেখুন ↗' : 'Watch all on YouTube ↗';
       });
-      // Load the YouTube player only when a card is clicked
-      seriesTrack.addEventListener('click', (e) => {
-        const btn = e.target.closest('[data-play]');
-        if (!btn) return;
-        const iframe = document.createElement('iframe');
-        iframe.src = `https://www.youtube-nocookie.com/embed/${btn.dataset.play}?autoplay=1&rel=0`;
-        iframe.title = 'B2M Arabic Language Series';
-        iframe.className = 'absolute inset-0 h-full w-full';
-        iframe.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share';
-        iframe.allowFullscreen = true;
-        btn.replaceWith(iframe);
+
+      // Course filter tabs
+      const tabItems = [
+        {
+          key: 'all',
+          label: bn ? `সব কোর্স (${toBnDigits(totalVideos)})` : `All Courses (${totalVideos})`,
+        },
+        ...videoCourseKeys.map((k) => {
+          const c = courseCatalog[k];
+          const count = c.videos.length;
+          return {
+            key: k,
+            label: `${c.icon} ${c[currentLang].title} (${fmtCount(count, bn)})`,
+          };
+        }),
+      ];
+
+      courseVideoTabs.innerHTML = tabItems.map((tab) => {
+        const isActive = tab.key === activeVideoTab;
+        return `
+          <button type="button" data-course-tab="${tab.key}"
+            class="rounded-full px-4 py-2 text-xs font-bold transition sm:text-sm ${
+              isActive
+                ? 'bg-brand-600 text-white shadow-soft'
+                : 'border border-slate-300 bg-white text-ink-700 hover:border-brand-500 hover:text-brand-700'
+            }">
+            ${tab.label}
+          </button>`;
+      }).join('');
+
+      const keysToShow = activeVideoTab === 'all' ? videoCourseKeys : [activeVideoTab];
+      const cardCls = 'series-card w-[85%] shrink-0 snap-start sm:w-[calc(50%-0.625rem)] lg:w-[calc(33.333%-0.834rem)]';
+
+      courseVideoSections.innerHTML = keysToShow.map((key) => {
+        const course = courseCatalog[key];
+        const videos = course.videos || [];
+        const lessons = Math.max(0, videos.length - 1);
+        const playlistUrl = course.playlistId
+          ? `https://www.youtube.com/playlist?list=${course.playlistId}`
+          : 'https://www.youtube.com/@B2MLearningAcademy/playlists';
+        const courseTitle = (course.seriesTitle && course.seriesTitle[currentLang]) || course[currentLang].title;
+        const courseSub = (course.seriesSubtitle && course.seriesSubtitle[currentLang]) || course[currentLang].desc;
+
+        const cards = videos.map((v, i) => {
+          const watchUrl = course.playlistId
+            ? `https://www.youtube.com/watch?v=${v.id}&list=${course.playlistId}`
+            : `https://youtu.be/${v.id}`;
+          return `
+            <article class="${cardCls}">
+              <div class="flex h-full flex-col overflow-hidden rounded-2xl bg-white shadow-soft ring-1 ring-slate-200 transition hover:-translate-y-1 hover:shadow-card">
+                <div class="relative aspect-video bg-black" data-player>
+                  <button type="button" class="group absolute inset-0 h-full w-full" data-play="${v.id}" data-title="${v.title.replace(/"/g, '&quot;')}" aria-label="${bn ? 'ভিডিও চালান' : 'Play video'}">
+                    <img src="https://i.ytimg.com/vi/${v.id}/hqdefault.jpg" alt="${v.title.replace(/"/g, '&quot;')}" loading="lazy" class="h-full w-full object-cover transition duration-300 group-hover:scale-105" />
+                    <span class="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent"></span>
+                    <span class="absolute left-1/2 top-1/2 flex h-12 w-16 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-xl bg-red-600 text-white shadow-lg transition-transform group-hover:scale-110">
+                      <svg class="ml-0.5 h-7 w-7" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5v14l11-7z" /></svg>
+                    </span>
+                    <span class="absolute left-3 top-3 rounded-md bg-brand-500 px-2 py-0.5 text-[11px] font-extrabold text-white">${bn ? 'পর্ব' : 'EP'} ${String(i).padStart(2, '0')}</span>
+                    ${v.duration ? `<span class="absolute bottom-2.5 right-2.5 rounded bg-black/80 px-1.5 py-0.5 text-[11px] font-bold text-white">${v.duration}</span>` : ''}
+                  </button>
+                </div>
+                <div class="flex flex-1 flex-col p-4">
+                  <p class="text-[11px] font-bold uppercase tracking-wider text-brand-600">${v.episode[currentLang]}</p>
+                  <h4 class="mt-1.5 flex-1 font-bangla text-base font-semibold leading-snug text-ink-900">${v.title}</h4>
+                  <a href="${watchUrl}" target="_blank" rel="noopener noreferrer"
+                     class="mt-4 inline-flex items-center gap-1.5 self-start text-xs font-bold text-red-600 hover:text-red-500">
+                    ${bn ? 'YouTube-এ দেখুন' : 'Watch on YouTube'} ↗
+                  </a>
+                </div>
+              </div>
+            </article>`;
+        });
+
+        cards.push(`
+          <article class="${cardCls}">
+            <a href="https://www.youtube.com/@B2MLearningAcademy?sub_confirmation=1" target="_blank" rel="noopener noreferrer"
+               class="flex h-full min-h-[18rem] flex-col items-center justify-center rounded-2xl border-2 border-dashed border-brand-500/40 bg-mint-50 p-6 text-center transition hover:border-brand-500">
+              <span class="flex h-14 w-14 items-center justify-center rounded-full bg-white text-2xl shadow-soft">🔔</span>
+              <p class="mt-4 font-display text-lg font-bold text-ink-900">${bn ? 'পরের পর্ব আসছে শীঘ্রই' : 'Next episode coming soon'}</p>
+              <p class="mt-1.5 text-sm text-ink-500">${bn ? 'সাবস্ক্রাইব করুন, যাতে কোনো পর্ব মিস না হয়।' : 'Subscribe so you never miss an episode.'}</p>
+              <span class="mt-5 inline-flex items-center gap-2 rounded-xl bg-red-600 px-4 py-2 text-xs font-bold text-white">${bn ? 'সাবস্ক্রাইব করুন' : 'Subscribe'}</span>
+            </a>
+          </article>`);
+
+        const dotsHtml = cards.map((_, i) =>
+          `<button type="button" aria-label="Slide ${i + 1}" data-dot="${i}" class="h-2 w-2 rounded-full bg-slate-300 transition-all"></button>`
+        ).join('');
+
+        const playlistHtml = videos.map((v, i) => `
+          <li>
+            <button type="button" data-goto="${i}" data-goto-course="${key}"
+              class="group flex w-full items-center gap-3 rounded-2xl bg-white p-2.5 text-left shadow-soft ring-1 ring-slate-200 transition hover:ring-brand-500">
+              <span class="relative aspect-video w-28 shrink-0 overflow-hidden rounded-xl bg-black">
+                <img src="https://i.ytimg.com/vi/${v.id}/mqdefault.jpg" alt="" loading="lazy" class="h-full w-full object-cover transition duration-300 group-hover:scale-105" />
+                <span class="absolute inset-0 flex items-center justify-center bg-black/30 opacity-0 transition group-hover:opacity-100">
+                  <svg class="h-7 w-7 text-white" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5v14l11-7z" /></svg>
+                </span>
+                ${v.duration ? `<span class="absolute bottom-1 right-1 rounded bg-black/80 px-1 py-px text-[10px] font-bold text-white">${v.duration}</span>` : ''}
+              </span>
+              <span class="min-w-0 flex-1">
+                <span class="flex items-center gap-2">
+                  <span class="text-[11px] font-extrabold text-brand-600">${bn ? 'পর্ব' : 'EP'} ${String(i).padStart(2, '0')}</span>
+                  ${i === videos.length - 1 ? `<span class="rounded bg-red-600 px-1.5 py-px text-[9px] font-extrabold uppercase tracking-wider text-white">${bn ? 'নতুন' : 'New'}</span>` : ''}
+                </span>
+                <span class="mt-0.5 block truncate text-sm font-semibold text-ink-900">${v.episode[currentLang]}</span>
+              </span>
+            </button>
+          </li>`).join('');
+
+        return `
+          <div id="course-videos-${key}" data-course-block="${key}" class="rounded-3xl border border-mint-200 bg-cream-50/70 p-5 shadow-soft sm:p-7">
+            <div class="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
+              <div class="flex items-start gap-3.5">
+                <span class="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-brand-900 font-display text-base font-extrabold text-lime-300 shadow-soft">
+                  ${course.icon}
+                </span>
+                <div>
+                  <div class="flex flex-wrap items-center gap-2">
+                    <h3 class="font-display text-2xl font-extrabold text-ink-900">${courseTitle}</h3>
+                    <span class="rounded-full bg-red-100 px-2.5 py-0.5 text-[11px] font-bold text-red-700">${bn ? `${toBnDigits(videos.length)}টি ভিডিও` : `${videos.length} Videos`}</span>
+                    <span class="rounded-full bg-mint-100 px-2.5 py-0.5 text-[11px] font-semibold text-brand-800">${bn ? `ভূমিকা + ${toBnDigits(lessons)}টি লেসন` : `Intro + ${lessons} Lessons`}</span>
+                  </div>
+                  <p class="mt-1 text-sm text-ink-500">${courseSub}</p>
+                </div>
+              </div>
+
+              <div class="flex items-center gap-2 self-start sm:self-auto">
+                <a href="${playlistUrl}" target="_blank" rel="noopener noreferrer"
+                  class="mr-1 inline-flex items-center gap-1.5 rounded-lg border border-red-200 bg-white px-3.5 py-2 text-xs font-bold text-red-600 transition hover:bg-red-50">
+                  ${bn ? 'YouTube প্লেলিস্ট' : 'YouTube Playlist'} ↗
+                </a>
+                <button type="button" data-track-prev="${key}" aria-label="Previous"
+                  class="flex h-10 w-10 items-center justify-center rounded-full bg-white text-ink-900 shadow-soft ring-1 ring-slate-200 transition hover:bg-mint-50 hover:text-brand-700 disabled:cursor-not-allowed disabled:opacity-40">
+                  <svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7" /></svg>
+                </button>
+                <button type="button" data-track-next="${key}" aria-label="Next"
+                  class="flex h-10 w-10 items-center justify-center rounded-full bg-white text-ink-900 shadow-soft ring-1 ring-slate-200 transition hover:bg-mint-50 hover:text-brand-700 disabled:cursor-not-allowed disabled:opacity-40">
+                  <svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" /></svg>
+                </button>
+              </div>
+            </div>
+
+            <div data-track="${key}" class="series-track mt-6 flex snap-x snap-mandatory gap-5 overflow-x-auto scroll-smooth px-1 pb-4 pt-1">
+              ${cards.join('')}
+            </div>
+
+            <div data-dots="${key}" class="mt-2 flex justify-center gap-2">${dotsHtml}</div>
+
+            <div class="mt-6 rounded-2xl border border-mint-200 bg-mint-50 p-4 sm:p-5">
+              <div class="flex items-center justify-between gap-4">
+                <h4 class="font-display text-sm font-bold text-ink-900 sm:text-base">${bn ? 'সব পর্ব এক নজরে' : 'All Episodes'}</h4>
+                <button type="button" onclick="openCourseModal('${key}')" class="text-xs font-bold text-brand-700 hover:underline">
+                  ${bn ? 'সিলেবাস দেখুন →' : 'View Syllabus →'}
+                </button>
+              </div>
+              <ol data-playlist="${key}" class="mt-3.5 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+                ${playlistHtml}
+              </ol>
+            </div>
+          </div>`;
+      }).join('');
+
+      keysToShow.forEach((key) => {
+        const track = courseVideoSections.querySelector(`[data-track="${key}"]`);
+        if (track) {
+          track.addEventListener('scroll', () => requestAnimationFrame(() => updateCourseTrackUI(key)), { passive: true });
+        }
+        updateCourseTrackUI(key);
       });
-      // Playlist item → scroll the slider to that episode and start playing it
-      document.getElementById('seriesList').addEventListener('click', (e) => {
-        const item = e.target.closest('[data-goto]');
-        if (!item) return;
-        const i = Number(item.dataset.goto);
-        const card = seriesTrack.querySelectorAll('.series-card')[i];
-        if (!card) return;
-        seriesTrack.scrollTo({ left: i * seriesStep() });
-        document.getElementById('arabic-series').scrollIntoView({ behavior: 'smooth', block: 'start' });
-        const play = card.querySelector('[data-play]');
-        if (play) play.click();
+    }
+
+    if (courseVideoTabs && courseVideoSections) {
+      courseVideoTabs.addEventListener('click', (e) => {
+        const tab = e.target.closest('[data-course-tab]');
+        if (!tab) return;
+        activeVideoTab = tab.dataset.courseTab;
+        renderVideoClasses();
       });
-      renderSeries();
+
+      courseVideoSections.addEventListener('click', (e) => {
+        const prevBtn = e.target.closest('[data-track-prev]');
+        if (prevBtn) {
+          const track = courseVideoSections.querySelector(`[data-track="${prevBtn.dataset.trackPrev}"]`);
+          if (track) track.scrollBy({ left: -trackStep(track) });
+          return;
+        }
+
+        const nextBtn = e.target.closest('[data-track-next]');
+        if (nextBtn) {
+          const track = courseVideoSections.querySelector(`[data-track="${nextBtn.dataset.trackNext}"]`);
+          if (track) track.scrollBy({ left: trackStep(track) });
+          return;
+        }
+
+        const dotBtn = e.target.closest('[data-dot]');
+        if (dotBtn) {
+          const block = dotBtn.closest('[data-course-block]');
+          const track = block && block.querySelector('[data-track]');
+          if (track) track.scrollTo({ left: Number(dotBtn.dataset.dot) * trackStep(track) });
+          return;
+        }
+
+        const playBtn = e.target.closest('[data-play]');
+        if (playBtn) {
+          const iframe = document.createElement('iframe');
+          iframe.src = `https://www.youtube-nocookie.com/embed/${playBtn.dataset.play}?autoplay=1&rel=0`;
+          iframe.title = playBtn.dataset.title || 'B2M Learning Academy Video';
+          iframe.className = 'absolute inset-0 h-full w-full';
+          iframe.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share';
+          iframe.allowFullscreen = true;
+          playBtn.replaceWith(iframe);
+          return;
+        }
+
+        const gotoBtn = e.target.closest('[data-goto]');
+        if (gotoBtn) {
+          const key = gotoBtn.dataset.gotoCourse;
+          const idx = Number(gotoBtn.dataset.goto);
+          const track = courseVideoSections.querySelector(`[data-track="${key}"]`);
+          const card = track && track.querySelectorAll('.series-card')[idx];
+          if (!track || !card) return;
+          track.scrollTo({ left: idx * trackStep(track) });
+          document.getElementById(`course-videos-${key}`).scrollIntoView({ behavior: 'smooth', block: 'start' });
+          const play = card.querySelector('[data-play]');
+          if (play) play.click();
+        }
+      });
+
+      window.addEventListener('resize', () => {
+        const keys = activeVideoTab === 'all' ? videoCourseKeys : [activeVideoTab];
+        keys.forEach(updateCourseTrackUI);
+      });
     }
 
     // ---------- Hero banner slider ----------
@@ -1906,7 +2080,7 @@
         if (translations[lang][key]) el.placeholder = translations[lang][key];
       });
       if (activeCourseKey) renderCourseModal(activeCourseKey);
-      renderSeries();
+      renderVideoClasses();
       if (!searchEmpty.classList.contains('hidden')) searchEmpty.textContent = translations[lang].search_empty;
     }
     langToggle.addEventListener('click', () => applyLang(currentLang === 'en' ? 'bn' : 'en'));
