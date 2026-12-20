@@ -49,7 +49,7 @@ class OtpLoginController extends Controller
         $otp = (string) random_int(100000, 999999);
 
         try {
-            $sms->send($data['phone'], "B2M Learning Academy: আপনার OTP কোড {$otp}। মেয়াদ ".self::OTP_TTL_MINUTES.' মিনিট।');
+            $sms->send($data['phone'], "{$otp} হলো আপনার B2M Learning Academy OTP কোড। মেয়াদ ".self::OTP_TTL_MINUTES.' মিনিট।');
         } catch (Throwable) {
             throw ValidationException::withMessages([
                 'phone' => 'এই মুহূর্তে SMS পাঠানো যাচ্ছে না। একটু পরে আবার চেষ্টা করুন।',

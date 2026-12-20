@@ -10,9 +10,9 @@ use RuntimeException;
  * Sends SMS through the driver set in config/services.php (SMS_DRIVER).
  *
  * - log:  writes the message to storage/logs/laravel.log (local development).
- * - http: sends a GET request to SMS_API_URL with the provider's query parameters.
- *         Most Bangladeshi gateways (BulkSMSBD, SSL Wireless, etc.) accept this shape;
- *         adjust the parameter names in send() to match your provider.
+ * - http: sends a GET request to SMS_API_URL (B2M bulk SMS gateway:
+ *         https://bulk.b2m-tech.com/api/sendsms?api_key=..&mobile_number=8801XXXXXXXXX&message=..).
+ *         Success: {"code":200,"msg":"Successful sent SMS.",...}
  */
 class SmsService
 {
@@ -28,12 +28,11 @@ class SmsService
 
         $response = Http::timeout(10)->get($config['api_url'], [
             'api_key' => $config['api_key'],
-            'senderid' => $config['sender_id'],
-            'number' => '88'.$phone,
+            'mobile_number' => '88'.$phone,
             'message' => $message,
         ]);
 
-        if ($response->failed()) {
+        if ($response->failed() || (int) $response->json('code') !== 200) {
             Log::error('[SMS] send failed', ['phone' => $phone, 'status' => $response->status(), 'body' => $response->body()]);
 
             throw new RuntimeException('SMS could not be sent.');
