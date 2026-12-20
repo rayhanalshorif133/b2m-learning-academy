@@ -9,8 +9,10 @@ use Spatie\Permission\Models\Role;
 use Spatie\Permission\PermissionRegistrar;
 
 /**
- * 80,000 demo students (users.is_demo = 1, no phone/email/password) and their enrollments:
- * courses that have videos (japanese, arabic) get 60k+, the rest 30k–45k.
+ * 80,000 demo students (users.is_demo = 1, no phone/email/password) and their enrollments.
+ * Each course ends up with exactly ENROLLMENTS[slug] enrollments in total (real + demo):
+ * the seeder only adds the demo enrollments needed on top of the real ones.
+ * These counts are what the landing page and both panels show (read from the database).
  *
  * Re-running replaces the previous demo data. Real students are never touched.
  * Run: php artisan db:seed --class=DemoStudentSeeder
@@ -22,8 +24,20 @@ class DemoStudentSeeder extends Seeder
 
     private const CHUNK = 2000;
 
-    /** Courses with videos on the landing page. */
-    private const VIDEO_COURSES = ['japanese', 'arabic'];
+    /** Total enrollments per course slug (real + demo). Must not exceed TOTAL + real students. */
+    private const ENROLLMENTS = [
+        'japanese' => 54678,
+        'korean' => 32060,
+        'arabic' => 62390,
+        'english' => 35371,
+        'computer' => 44118,
+        'digital' => 33960,
+        'career' => 34136,
+        'study' => 31223,
+    ];
+
+    /** For a course added later in the admin panel that has no entry above. */
+    private const DEFAULT_ENROLLMENTS = 30000;
 
     public function run(): void
     {
@@ -74,9 +88,9 @@ class DemoStudentSeeder extends Seeder
 
         // 3) Enrollments
         foreach (Course::orderBy('sort_order')->get() as $course) {
-            $count = in_array($course->slug, self::VIDEO_COURSES, true)
-                ? mt_rand(60000, 65000)
-                : mt_rand(30000, 45000);
+            $target = self::ENROLLMENTS[$course->slug] ?? self::DEFAULT_ENROLLMENTS;
+            $real = DB::table('enrollments')->where('course_id', $course->id)->count(); // demo ones were removed above
+            $count = max(0, min($target - $real, count($ids)));
 
             $picked = $ids;
             shuffle($picked);
@@ -91,7 +105,7 @@ class DemoStudentSeeder extends Seeder
                 }, $chunk));
             }
 
-            $this->command?->info(sprintf('  %-12s %s students', $course->slug, number_format($count)));
+            $this->command?->info(sprintf('  %-12s %s students (%s demo + %s real)', $course->slug, number_format($count + $real), number_format($count), number_format($real)));
         }
 
         app(PermissionRegistrar::class)->forgetCachedPermissions();

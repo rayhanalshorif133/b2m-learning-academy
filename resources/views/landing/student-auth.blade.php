@@ -1,7 +1,6 @@
 {{-- Student login (name + phone + OTP). Injected into the static landing page before </body>.
      Uses the landing page's Tailwind CDN setup, so the classes below match its design. --}}
 @php($student = auth()->user())
-@php($enrollCounts = \App\Models\Course::enrollCounts())
 @php($landingVideos = \App\Models\Course::landingVideos())
 <div id="studentAuthModal" class="fixed inset-0 z-[100] hidden items-center justify-center p-4" role="dialog" aria-modal="true" aria-labelledby="saTitle">
   <div class="absolute inset-0 bg-ink-900/60 backdrop-blur-sm" data-sa-close></div>
@@ -233,14 +232,9 @@
     if (typeof renderVideoClasses === 'function') renderVideoClasses();
   }
 
-  // --- Course cards: replace the landing page's fixed "students learning" numbers with
-  //     the real number of enrolled students per course (from the database). ---
-  const enrollCounts = @json($enrollCounts);
+  // --- Course cards: the counts come from the database (window.enrollCounts, set in <head>
+  //     by routes/web.php). Here only the badge text: exact number + "enrolled". ---
   if (typeof studentBadges !== 'undefined' && typeof renderStudentCounts === 'function') {
-    document.querySelectorAll('.course-card').forEach((card, i) => {
-      const key = (card.getAttribute('onclick') || '').match(/openCourseModal\('([^']+)'\)/);
-      if (studentBadges[i]) studentBadges[i].count = (key && enrollCounts[key[1]]) || 0;
-    });
     // Same function name, so the landing page's language switcher keeps calling it.
     renderStudentCounts = function () {
       const bn = currentLang === 'bn';

@@ -16,6 +16,12 @@ use Illuminate\Support\Facades\Route;
 // with the student login button + OTP popup added just before </body>.
 Route::get('/', function () {
     $html = file_get_contents(resource_path('landing/index.html'));
+
+    // Enrolled-student count per course (from the database), needed by the page's own script.
+    $data = '<script>window.enrollCounts = '.json_encode(\App\Models\Course::enrollCounts()).';</script>';
+    $head = stripos($html, '</head>');
+    $html = substr_replace($html, $data, $head === false ? 0 : $head, 0);
+
     // Plain string insert: preg_replace would treat "\\" and "$1" in the injected JS as special.
     $pos = strripos($html, '</body>');
     $html = substr_replace($html, view('landing.student-auth')->render(), $pos === false ? strlen($html) : $pos, 0);

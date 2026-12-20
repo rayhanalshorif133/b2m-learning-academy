@@ -2070,15 +2070,12 @@
     }
     window.addEventListener('scroll', () => requestAnimationFrame(updateActiveNav), { passive: true });
 
-    // ---------- Enrolled-students badge on course cards (fixed counts, 25k–60k) ----------
-    const studentCounts = {
-      // Courses with videos (japanese, arabic) stay higher; the rest are lower.
-      japanese: 54420, korean: 36315, arabic: 58860, english: 38240,
-      computer: 33580, digital: 29740, career: 25190, study: 31670,
-    };
+    // ---------- Enrolled-students badge on course cards ----------
+    // Counts come from the database: the Laravel app sets window.enrollCounts ({ slug: count }) before this script.
+    const studentCounts = window.enrollCounts || {};
     const studentBadges = Array.from(document.querySelectorAll('.course-card')).map(card => {
       const key = (card.getAttribute('onclick') || '').match(/openCourseModal\('([^']+)'\)/);
-      const count = (key && studentCounts[key[1]]) || 50000;
+      const count = (key && studentCounts[key[1]]) || 0;
       const badge = document.createElement('div');
       badge.className = 'mt-3 flex items-center gap-2 rounded-xl bg-gradient-to-r from-amber-50 to-orange-50 px-3 py-2 ring-1 ring-amber-200/70';
       badge.innerHTML = `
