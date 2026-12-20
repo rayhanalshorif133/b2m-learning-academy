@@ -9,7 +9,8 @@ use Spatie\Permission\Models\Role;
 use Spatie\Permission\PermissionRegistrar;
 
 /**
- * 80,000 demo students (users.is_demo = 1, no phone/email/password) and their enrollments.
+ * Demo students (users.is_demo = 1, no phone/email/password) and their enrollments.
+ * Enough demo students are added for STUDENTS registered students in total (real + demo).
  * Each course ends up with exactly ENROLLMENTS[slug] enrollments in total (real + demo):
  * the seeder only adds the demo enrollments needed on top of the real ones.
  * These counts are what the landing page and both panels show (read from the database).
@@ -20,11 +21,12 @@ use Spatie\Permission\PermissionRegistrar;
  */
 class DemoStudentSeeder extends Seeder
 {
-    private const TOTAL = 80000;
+    /** Registered students in total (real + demo). */
+    private const STUDENTS = 81511;
 
     private const CHUNK = 2000;
 
-    /** Total enrollments per course slug (real + demo). Must not exceed TOTAL + real students. */
+    /** Total enrollments per course slug (real + demo). Must not exceed STUDENTS. */
     private const ENROLLMENTS = [
         'japanese' => 54678,
         'korean' => 32060,
@@ -45,9 +47,10 @@ class DemoStudentSeeder extends Seeder
 
         $role = Role::findOrCreate('students', 'web');
         $this->removeExisting();
+        $total = max(0, self::STUDENTS - \App\Models\User::role('students')->count());
 
         // 1) Users
-        $this->command?->info('Creating '.number_format(self::TOTAL).' demo students...');
+        $this->command?->info('Creating '.number_format($total).' demo students...');
         $first = ['Rahim', 'Karim', 'Abdul', 'Mohammad', 'Rafiq', 'Sakib', 'Tanvir', 'Imran', 'Arif', 'Hasan', 'Mahmud', 'Rakib', 'Shakil', 'Fahim', 'Nayeem', 'Rayhan', 'Jahid', 'Sabbir', 'Mehedi', 'Riad',
             'Ayesha', 'Fatema', 'Nusrat', 'Sumaiya', 'Jannat', 'Taslima', 'Sadia', 'Mim', 'Tania', 'Riya', 'Farzana', 'Nadia', 'Sharmin', 'Lamia', 'Sanjida', 'Afroza', 'Rumana', 'Shirin', 'Mitu', 'Tasnim'];
         $last = ['Hossain', 'Ahmed', 'Islam', 'Rahman', 'Uddin', 'Khan', 'Chowdhury', 'Sarkar', 'Mia', 'Akter', 'Begum', 'Sultana', 'Talukder', 'Mollah', 'Sheikh', 'Bhuiyan', 'Haque', 'Alam', 'Karim', 'Siddique'];
@@ -56,9 +59,9 @@ class DemoStudentSeeder extends Seeder
         $yearAgo = $now - 365 * 86400;
         $joined = []; // id => unix time
 
-        for ($done = 0; $done < self::TOTAL; $done += self::CHUNK) {
+        for ($done = 0; $done < $total; $done += self::CHUNK) {
             $rows = [];
-            for ($i = 0; $i < min(self::CHUNK, self::TOTAL - $done); $i++) {
+            for ($i = 0; $i < min(self::CHUNK, $total - $done); $i++) {
                 $ts = date('Y-m-d H:i:s', mt_rand($yearAgo, $now));
                 $rows[] = [
                     'name' => $first[mt_rand(0, count($first) - 1)].' '.$last[mt_rand(0, count($last) - 1)],
@@ -109,6 +112,10 @@ class DemoStudentSeeder extends Seeder
         }
 
         app(PermissionRegistrar::class)->forgetCachedPermissions();
+        \Illuminate\Support\Facades\Cache::forget(Course::ENROLL_COUNTS_CACHE);
+
+        // Completions and job placements belong to these demo students.
+        $this->call(DemoCareerSeeder::class);
     }
 
     private function removeExisting(): void
@@ -123,6 +130,8 @@ class DemoStudentSeeder extends Seeder
             $ids = $users->pluck('id')->all();
             DB::table('model_has_roles')->where('model_type', \App\Models\User::class)->whereIn('model_id', $ids)->delete();
             DB::table('enrollments')->whereIn('user_id', $ids)->delete();
+            DB::table('course_completions')->whereIn('user_id', $ids)->delete();
+            DB::table('job_placements')->whereIn('user_id', $ids)->delete();
             DB::table('users')->whereIn('id', $ids)->delete();
         });
     }

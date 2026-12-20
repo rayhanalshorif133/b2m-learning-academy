@@ -83,6 +83,7 @@ class Course extends Model
     public static function forgetLandingCache(): void
     {
         Cache::forget(self::LANDING_VIDEOS_CACHE);
+        \App\Services\LandingStats::forget();
     }
 
     private static function bnDigits(int $n): string

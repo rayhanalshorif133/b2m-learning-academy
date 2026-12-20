@@ -17,14 +17,21 @@ use Illuminate\Support\Facades\Route;
 Route::get('/', function () {
     $html = file_get_contents(resource_path('landing/index.html'));
 
-    // Enrolled-student count per course (from the database), needed by the page's own script.
-    $data = '<script>window.enrollCounts = '.json_encode(\App\Models\Course::enrollCounts()).';</script>';
+    // Figures from the database, needed by the page's own script and the info sections:
+    // enrolled-student count per course, and App\Services\LandingStats (info.pptx figures).
+    $data = '<script>window.enrollCounts = '.json_encode(\App\Models\Course::enrollCounts(), JSON_HEX_TAG)
+        .'; window.landingStats = '.json_encode(\App\Services\LandingStats::get(), JSON_HEX_TAG).';</script>';
     $head = stripos($html, '</head>');
     $html = substr_replace($html, $data, $head === false ? 0 : $head, 0);
 
+    // Info sections (from public/info.pptx) go where index.html has <!--@info:name--> markers.
+    foreach (['glance', 'tracks', 'learn', 'career', 'impact'] as $section) {
+        $html = str_replace("<!--@info:{$section}-->", view("landing.info.{$section}")->render(), $html);
+    }
+
     // Plain string insert: preg_replace would treat "\\" and "$1" in the injected JS as special.
     $pos = strripos($html, '</body>');
-    $html = substr_replace($html, view('landing.student-auth')->render(), $pos === false ? strlen($html) : $pos, 0);
+    $html = substr_replace($html, view('landing.info.script')->render().view('landing.student-auth')->render(), $pos === false ? strlen($html) : $pos, 0);
 
     return response($html)->header('Content-Type', 'text/html; charset=UTF-8');
 })->name('home');

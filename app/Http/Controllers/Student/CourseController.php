@@ -64,6 +64,7 @@ class CourseController extends Controller
         }
 
         Cache::forget(Course::ENROLL_COUNTS_CACHE);
+        \App\Services\LandingStats::forget();
 
         return redirect()->route('student.courses.mine')
             ->with('status', "\"{$course->title}\" কোর্সে এনরোল সফল হয়েছে!");
