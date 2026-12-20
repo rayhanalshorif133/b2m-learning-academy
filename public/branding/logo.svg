@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 1000" width="1000" height="1000">
+  <defs>
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0F172A"/>
+      <stop offset="100%" stop-color="#1E293B"/>
+    </linearGradient>
+    <linearGradient id="blueTeal" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#2563EB"/>
+      <stop offset="100%" stop-color="#06B6D4"/>
+    </linearGradient>
+    <linearGradient id="goldGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FBBF24"/>
+      <stop offset="100%" stop-color="#F59E0B"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Background -->
+  <rect width="1000" height="1000" fill="url(#bgGrad)"/>
+
+  <!-- Subtle outer ring safe for circular crop -->
+  <circle cx="500" cy="500" r="410" fill="none" stroke="url(#blueTeal)" stroke-width="10" stroke-opacity="0.35"/>
+
+  <!-- Emblem: Open Book + Rising Arrow / Spark -->
+  <g transform="translate(500, 355)">
+    <!-- Rising knowledge arrow / flame -->
+    <path d="M 0 -175 L 48 -95 L 20 -95 L 20 -20 L -20 -20 L -20 -95 L -48 -95 Z" fill="url(#goldGrad)"/>
+    <circle cx="0" cy="-198" r="14" fill="#FBBF24"/>
+
+    <!-- Left Book Wing -->
+    <path d="M -14 35 C -65 0 -135 -10 -195 10 L -195 -105 C -130 -122 -60 -108 -14 -68 Z" fill="url(#blueTeal)"/>
+    <!-- Right Book Wing -->
+    <path d="M 14 35 C 65 0 135 -10 195 10 L 195 -105 C 130 -122 60 -108 14 -68 Z" fill="#38BDF8"/>
+
+    <!-- Book base spine accent -->
+    <path d="M -165 42 C -90 18 -35 28 0 58 C 35 28 90 18 165 42" fill="none" stroke="url(#goldGrad)" stroke-width="14" stroke-linecap="round"/>
+  </g>
+
+  <!-- Brand Wordmark -->
+  <text x="500" y="590" text-anchor="middle" font-family="Segoe UI, Montserrat, Arial, sans-serif" font-weight="800" font-size="165" letter-spacing="10" fill="#F8FAFC">B2M</text>
+
+  <!-- Divider accent -->
+  <rect x="330" y="622" width="340" height="6" rx="3" fill="url(#goldGrad)"/>
+
+  <!-- Sub-label -->
+  <text x="500" y="695" text-anchor="middle" font-family="Segoe UI, Montserrat, Arial, sans-serif" font-weight="700" font-size="44" letter-spacing="8" fill="#38BDF8">LEARNING ACADEMY</text>
+</svg>
